@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 
 source /etc/profile
 set -o errexit
@@ -85,8 +85,8 @@ LC_ALL=C sort -u ./raw-sources/hosts-ACL4SSR-BanProgramAD.txt >>./origin-files/u
 echo "Start to download $V2Fly_DLCADS_URL"
 tMark="$(date +'%Y-%m-%d %H:%M:%S %Z')"
 curl --connect-timeout 60 -s -o - "$V2Fly_DLCADS_URL" | tr -d '\r' |
-    grep -E '^(domain|full):[a-zA-Z0-9\.-]+\.[a-zA-Z]+(:@ads)?$' |
-    sed -r 's/^(domain|full):([^:]+)(:@ads)?$/127.0.0.1 \2/' >./raw-sources/hosts-v2fly-dlcads.txt
+    grep -E '^(domain|full):[a-zA-Z0-9\.-]+\.[a-zA-Z]+(:[a-z!@,]+)?$' |
+    sed -r 's/^(domain|full):([^:]+)(:[a-z!@,]+)?$/127.0.0.1 \2/' >./raw-sources/hosts-v2fly-dlcads.txt
 echo -e "# hosts-v2fly-dlcads $tMark\n# $V2Fly_DLCADS_URL" >>./origin-files/upstream-hosts.txt
 LC_ALL=C sort -u ./raw-sources/hosts-v2fly-dlcads.txt >>./origin-files/upstream-hosts.txt
 
